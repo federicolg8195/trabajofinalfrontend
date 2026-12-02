@@ -1,0 +1,474 @@
+/* =========================================================
+   Paleta (tema oscuro, contraste AA o superior)
+   ========================================================= */
+:root {
+  --bg-outer: #0b141a;     /* fondo fuera de la app en pantallas grandes */
+  --bg: #111b21;           /* fondo general */
+  --panel: #202c33;        /* barras y encabezados */
+  --panel-hover: #2a3942;
+  --border: #2f3b43;
+  --text: #e9edef;         /* texto principal */
+  --text-soft: #aebac1;    /* texto secundario */
+  --accent: #00a884;       /* verde */
+  --accent-strong: #06cf9c;
+  --msg-mine: #005c4b;     /* burbuja propia */
+  --msg-other: #202c33;    /* burbuja del contacto */
+  --focus: #53bdeb;        /* contorno de foco para teclado */
+
+  --radius: 10px;
+  --app-max: 1100px;
+
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  color-scheme: dark;
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg-outer);
+  color: var(--text);
+}
+
+a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+/* Foco visible para quien navega con teclado */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   Contenedor de cada pantalla
+   ========================================================= */
+.screen {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--app-max);
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--bg);
+}
+
+/* Barra superior (Home y Chat) */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* Nombre del usuario logueado, empujado a la derecha */
+.topbar__user {
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Botón secundario (borde, sin relleno) */
+.button--ghost {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent-strong);
+}
+
+.button--ghost:hover {
+  background: var(--accent);
+  color: #0b141a;
+}
+
+/* =========================================================
+   Home: buscador y lista de chats
+   ========================================================= */
+.search {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.search__input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+}
+
+.search__input::placeholder,
+.message-form__input::placeholder {
+  color: var(--text-soft);
+}
+
+.chat-list__item + .chat-list__item {
+  border-top: 1px solid var(--border);
+}
+
+.chat-list__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.chat-list__link:hover {
+  background: var(--panel-hover);
+}
+
+.chat-list__name {
+  font-size: 1.05rem;
+}
+
+.empty-text {
+  padding: 24px 16px;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+/* Avatar circular con la inicial */
+.avatar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #0b141a;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   Layout de dos columnas (lista + chat)
+   Celular: se ve una sola columna por vez.
+   ========================================================= */
+.layout {
+  display: flex;
+  width: 100%;
+  max-width: 1600px;
+  height: 100dvh;
+  margin: 0 auto;
+  background: var(--bg);
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  background: var(--bg);
+}
+
+.chat-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Contacto del chat abierto (NavLink le agrega la clase "active") */
+.chat-list__link.active {
+  background: var(--panel);
+}
+
+.layout__main {
+  display: none;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Celular con un chat abierto: se oculta la lista y se muestra el chat */
+.layout--chat-open .sidebar {
+  display: none;
+}
+
+.layout--chat-open .layout__main {
+  display: flex;
+}
+
+/* Panel derecho sin chat elegido */
+.chat-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-soft);
+  border-bottom: 6px solid var(--accent);
+}
+
+.chat-empty h2 {
+  color: var(--text);
+  font-weight: 400;
+  font-size: 1.6rem;
+}
+
+/* =========================================================
+   Chat
+   ========================================================= */
+.chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.back-link {
+  padding: 4px 8px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.back-link:hover {
+  background: var(--panel-hover);
+}
+
+.chat__name {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.chat__status {
+  color: var(--text-soft);
+  font-size: 0.85rem;
+}
+
+/* Zona de mensajes: ocupa el espacio libre y scrollea */
+.messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 12px;
+  overflow-y: auto;
+}
+
+.message {
+  max-width: 85%;
+  padding: 6px 10px 4px;
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+.message--mine {
+  align-self: flex-end;
+  background: var(--msg-mine);
+  border-top-right-radius: 0;
+}
+
+.message--other {
+  align-self: flex-start;
+  background: var(--msg-other);
+  border-top-left-radius: 0;
+}
+
+.message__time {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-soft);
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+/* Formulario para enviar */
+.message-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+}
+
+.message-form__input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--panel-hover);
+  color: var(--text);
+}
+
+.button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #0b141a;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--accent-strong);
+}
+
+/* =========================================================
+   Pantallas simples (404, login, contacto no encontrado)
+   ========================================================= */
+.centered {
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+/* =========================================================
+   Login
+   ========================================================= */
+.login-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 380px;
+  padding: 28px 24px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  text-align: left;
+}
+
+.login-card h1 {
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.field input {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.form-error {
+  color: #ff9b9b;
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+/* Celulares chicos (320px) */
+@media (max-width: 360px) {
+  .topbar,
+  .chat-list__link {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .avatar {
+    width: 38px;
+    height: 38px;
+  }
+
+  .button {
+    padding: 10px 12px;
+  }
+}
+
+/* Tablets y escritorio: lista y chat lado a lado */
+@media (min-width: 768px) {
+  .sidebar,
+  .layout--chat-open .sidebar {
+    display: flex;
+    width: 35%;
+    min-width: 280px;
+    max-width: 420px;
+    border-right: 1px solid var(--border);
+  }
+
+  .layout__main {
+    display: flex;
+  }
+
+  /* La flecha de volver solo hace falta en el celular */
+  .back-link {
+    display: none;
+  }
+
+  .messages {
+    padding: 20px 6%;
+  }
+
+  .message {
+    max-width: 65%;
+  }
+}
+
+/* Pantallas grandes: la app queda como una "ventana" centrada */
+@media (min-width: 1200px) {
+  body {
+    padding: 20px 0;
+  }
+
+  .layout,
+  .screen {
+    height: calc(100dvh - 40px);
+    min-height: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  }
+}
